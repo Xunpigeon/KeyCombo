@@ -1,5 +1,5 @@
 appId: com.fallkeys.app
-productName: FallKeys
+productName: KeyCombo
 copyright: FallKeys
 
 directories:
@@ -34,7 +34,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: FallKeys 瀑布钢琴
+  shortcutName: KeyCombo 琴键连击
 
 mac:
   # Full-canvas artwork gets its corners eaten by Apple's own rounded mask, so the macOS
@@ -55,7 +55,7 @@ mac:
   artifactName: ${productName}-${version}-mac-${arch}.${ext}
 
 dmg:
-  title: FallKeys 瀑布钢琴
+  title: KeyCombo 琴键连击
 
 linux:
   target:

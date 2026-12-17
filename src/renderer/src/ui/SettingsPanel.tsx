@@ -932,7 +932,7 @@ export function SettingsPanel({ actions }: { actions: AppActions }): ReactNode {
         <Section title="关于">
           <Row label="版本">
             <span className="meta">
-              FallKeys {appInfo?.version ?? '—'} · Electron {appInfo?.electron ?? '—'} · {appInfo?.platform ?? ''}
+              KeyCombo {appInfo?.version ?? '—'} · Electron {appInfo?.electron ?? '—'} · {appInfo?.platform ?? ''}
             </span>
           </Row>
           <Row label="识谱引擎">

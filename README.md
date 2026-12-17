@@ -1,4 +1,8 @@
-# FallKeys · 瀑布钢琴
+# KeyCombo · 琴键连击
+
+**把钢琴变成音游。** 导入 MIDI，关闭等待模式并开启音游模式，跟着下落的音符踩准节拍。每次击键都有 Excellent、Great、Good 或 Miss 判定。满分 10 万分，其中准确率占 9 万分，最高连击占 1 万分。
+
+原名 FallKeys，沿用旧版设置和曲库目录。
 
 把 MIDI 变成**落在琴键上的方块**的练习软件。把显示器架在钢琴键盘上方，让屏幕上的琴键和真琴的琴键
 一样大、一一对齐，落下的方块就会正好停在你该按的那个键上 —— 整台钢琴变成一个巨大的音游。
@@ -31,7 +35,7 @@
 
 把仓库链接和下面这句话发给能操作本机终端的 Agent 即可。
 
-> 请按 docs/BUILD-WITH-AI.md 在本机安装依赖、测试并打包 FallKeys，告诉我安装包的位置。需要识谱和采样钢琴时，请按文档单独配置这两项，保留已有曲库和设置。
+> 请按 docs/BUILD-WITH-AI.md 在本机安装依赖、测试并打包 KeyCombo，告诉我安装包的位置。需要识谱和采样钢琴时，请按文档单独配置这两项，保留已有曲库和设置。
 
 手动构建请安装 Node.js 24 LTS，在解压后的项目根目录运行 `npm ci`，然后运行 `npm run typecheck`、`npm test` 和 `npm run build`。Windows 运行 `npm run dist:win`，Mac 运行 `npm run dist:mac`，安装包在 `release/`。练习内置示例曲和导入 MIDI 都无需另装音源或识谱软件。
 
@@ -147,7 +151,7 @@ npm run dist:dir     # 只出 release/win-unpacked，解压即用，调试打包
 
 若**双击安装包**就弹
 `NSIS Error: Error writing temporary file. Make sure your temp folder is valid.`，
-那是安装程序（NSIS）用不了系统 `TEMP` 目录，**和 FallKeys 本身无关**：
+那是安装程序（NSIS）用不了系统 `TEMP` 目录，**和 KeyCombo 本身无关**：
 请检查临时目录是否可写，或改用免安装 ZIP。
 
 ### 2.3 macOS
@@ -160,10 +164,10 @@ npm run dist:dir     # 只出解包目录，调试打包问题用
 产物：
 
 ```
-release/FallKeys-<版本>-mac-arm64.dmg     Apple Silicon
-release/FallKeys-<版本>-mac-arm64.zip
-release/FallKeys-<版本>-mac-x64.dmg       Intel
-release/FallKeys-<版本>-mac-x64.zip
+release/KeyCombo-<版本>-mac-arm64.dmg     Apple Silicon
+release/KeyCombo-<版本>-mac-arm64.zip
+release/KeyCombo-<版本>-mac-x64.dmg       Intel
+release/KeyCombo-<版本>-mac-x64.zip
 ```
 
 只想出自己机器那一种架构时，临时把 `electron-builder.yml` 里 `mac.target` 的 `arch` 改成
@@ -186,7 +190,7 @@ python scripts/make-icon.py     # 同时生成 build/icon.png 和 build/icon.ico
 
 ### 3.1 Windows
 
-- **免安装绿色版**（`…-win-x64.zip`）：解压后直接双击里面的 `FallKeys.exe` 就能跑。
+- **免安装绿色版**（`…-win-x64.zip`）：解压后直接双击里面的 `KeyCombo.exe` 就能跑。
 - **安装版**（`…-win-x64-setup.exe`）：装到当前用户目录，**不需要管理员权限**。
 
 ### 3.2 macOS
@@ -197,12 +201,12 @@ python scripts/make-icon.py     # 同时生成 build/icon.png 和 build/icon.ico
 - 或者先去掉隔离属性再正常双击：
 
   ```bash
-  xattr -cr /Applications/FallKeys.app
+  xattr -cr /Applications/KeyCombo.app
   ```
 
 另外：
 
-- 把 FallKeys 从 `.dmg` 拖到「应用程序」即可。第一次读 MIDI 设备时系统会弹权限询问，允许即可。
+- 把 KeyCombo 从 `.dmg` 拖到「应用程序」即可。第一次读 MIDI 设备时系统会弹权限询问，允许即可。
 
 ---
 
@@ -403,7 +407,7 @@ Windows 和 macOS 都是**免驱**的（走系统自带的 USB-MIDI / 蓝牙 MID
 ---
 
 ## 10. 琴键灯光（会发光的智能钢琴）
-如果你用的是**琴键能发光的智能钢琴**，FallKeys 可以把「紧接着要弹的那个和弦」直接亮在琴上：
+如果你用的是**琴键能发光的智能钢琴**，KeyCombo 可以把「紧接着要弹的那个和弦」直接亮在琴上：
 屏幕上的方块还没落到判定线，琴键本身已经先指好位置。
 
 设置 →「琴键灯光」：
@@ -657,7 +661,7 @@ npm run smoke        # 自动启动、载入示例曲目、截图到 .cache/smok
 ### macOS
 
 - **双击 app 提示"来自身份不明的开发者"/无法打开**：这是免签名应用，见 §3.2
-  （右键 →「打开」，或 `xattr -cr /Applications/FallKeys.app`）。
+  （右键 →「打开」，或 `xattr -cr /Applications/KeyCombo.app`）。
 - **`npm run dev` 报 `Cannot read properties of undefined (reading 'commandLine')`**：
   环境里带着 `ELECTRON_RUN_AS_NODE=1`，见 §1.3。
 - **识谱说找不到 Audiveris / 跑不起来**：先在「识谱」对话框里看引擎状态。
@@ -665,8 +669,8 @@ npm run smoke        # 自动启动、载入示例曲目、截图到 .cache/smok
     点「刷新状态」应该显示"可用"。安装方法见 §2.1、§9.2。
   - 手上有 `Audiveris.app` 时，也可以在设置里直接把路径指到
     `Audiveris.app/Contents/MacOS/Audiveris`。
-- **弹窗说"不受信任的开发者"但只针对你内置的引擎**：给 FallKeys.app 去掉隔离属性即可
-  （`xattr -cr /Applications/FallKeys.app`）。
+- **弹窗说"不受信任的开发者"但只针对你内置的引擎**：给 KeyCombo.app 去掉隔离属性即可
+  （`xattr -cr /Applications/KeyCombo.app`）。
 
 ### 两个平台都可能有
 
@@ -702,7 +706,7 @@ npm run smoke        # 自动启动、载入示例曲目、截图到 .cache/smok
 
 ## 17. 许可
 
-FallKeys 本体是 MIT（见 [LICENSE](LICENSE) 和 `package.json`）。
+KeyCombo 本体是 MIT（见 [LICENSE](LICENSE) 和 `package.json`）。
 
 **分发之前请读 [THIRD-PARTY.md](THIRD-PARTY.md)**，里面列清了三种义务：
 

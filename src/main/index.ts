@@ -114,6 +114,8 @@ function readArgv(): {
 }
 
 const launch = readArgv()
+// Keep existing profiles after the product rename.
+if (app.isPackaged) app.setPath('userData', join(app.getPath('appData'), 'FallKeys'))
 if (launch.noGpu) app.disableHardwareAcceleration()
 if (launch.sheetUrl) {
   // Headless runs have no window, so leave a breadcrumb where the shell can find it.
@@ -282,7 +284,7 @@ function createWindow(): BrowserWindow {
     show: false,
     backgroundColor: '#07080c',
     autoHideMenuBar: true,
-    title: 'FallKeys · 瀑布钢琴',
+    title: 'KeyCombo · 琴键连击',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: true,

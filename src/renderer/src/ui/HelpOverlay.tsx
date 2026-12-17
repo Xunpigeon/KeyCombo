@@ -6,7 +6,7 @@ export function HelpOverlay({ actions }: { actions: AppActions }): ReactNode {
   return (
     <div className="overlay" onClick={() => actions.showHelp(false)}>
       <div className="dialog" onClick={(event) => event.stopPropagation()}>
-        <h2>FallKeys · 瀑布钢琴</h2>
+        <h2>KeyCombo · 琴键连击</h2>
         <p>
           MIDI 变成落在琴键上的方块。显示器架在钢琴上方，把屏幕琴键调成和真琴一样大，方块就对准你要按的键。
         </p>

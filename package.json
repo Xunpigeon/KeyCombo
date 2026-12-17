@@ -2,7 +2,7 @@
   "name": "fallkeys",
   "version": "0.1.0",
   "private": true,
-  "description": "FallKeys — MIDI waterfall piano trainer (falling notes aligned to a real keyboard)",
+  "description": "KeyCombo — MIDI waterfall piano trainer (falling notes aligned to a real keyboard)",
   "author": "FallKeys",
   "main": "./out/main/index.js",
   "license": "MIT",
