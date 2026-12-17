@@ -1,0 +1,39 @@
+{
+  "name": "fallkeys",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FallKeys — MIDI waterfall piano trainer (falling notes aligned to a real keyboard)",
+  "author": "FallKeys",
+  "main": "./out/main/index.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "pretest": "node -e \"require('electron')\"",
+    "test": "vitest run",
+    "smoke": "electron-vite build && electron . --smoke --shot .cache/smoke.png --time 4",
+    "preview:web": "node scripts/serve-static.cjs",
+    "dist": "electron-vite build && electron-builder",
+    "dist:win": "electron-vite build && electron-builder --win",
+    "dist:mac": "electron-vite build && electron-builder --mac",
+    "dist:dir": "electron-vite build && electron-builder --dir"
+  },
+  "devDependencies": {
+    "@tonejs/midi": "^2.0.28",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "soundfont2": "^0.5.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
