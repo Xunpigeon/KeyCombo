@@ -1,5 +1,9 @@
 # KeyCombo · 琴键连击
 
+**Windows x64 · v0.1.0**　[下载安装版](https://github.com/Xunpigeon/KeyCombo/releases/download/v0.1.0/KeyCombo-0.1.0-win-x64-setup.exe)　|　[下载免安装版](https://github.com/Xunpigeon/KeyCombo/releases/download/v0.1.0/KeyCombo-0.1.0-win-x64.zip)
+
+免安装版请完整解压后运行 KeyCombo.exe。两个版本均未进行代码签名。
+
 **把钢琴变成音游。** 导入 MIDI，关闭等待模式并开启音游模式，跟着下落的音符踩准节拍。每次击键都有 Excellent、Great、Good 或 Miss 判定。满分 10 万分，其中准确率占 9 万分，最高连击占 1 万分。
 
 原名 FallKeys，沿用旧版设置和曲库目录。
